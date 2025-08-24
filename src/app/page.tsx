@@ -20,18 +20,21 @@ export default function Home() {
       description: "A weekend of spiritual growth and fellowship.",
       date: "October 12-14, 2024",
       location: "Grand Assembly Hall, Downtown",
+      details: "Join us for our Annual Faith Conference, a cornerstone event designed to deepen your spiritual journey. This three-day conference will feature renowned speakers, worship sessions, and breakout groups focusing on faith in the modern world. It's a time for reflection, learning, and connection with fellow believers. All are welcome to experience this blessed gathering."
     },
     {
       title: "Community Food Drive",
       description: "Join us in supporting local families in need.",
       date: "November 5, 2024",
       location: "City Park Pavilion",
+      details: "Our annual Community Food Drive is a vital part of our mission to serve. We partner with local shelters and charities to provide essential food items to families in our community. Volunteers are needed for sorting and distribution. Your contribution, big or small, can make a significant difference in the lives of many."
     },
     {
       title: "'Hope in Harmony' Gospel Concert",
       description: "An uplifting evening of music and praise.",
       date: "December 18, 2024",
       location: "The Grand Theatre",
+      details: "Experience the power of praise at our 'Hope in Harmony' Gospel Concert. This special evening will feature performances by celebrated gospel choirs and artists, filling The Grand Theatre with sounds of joy and worship. It is a night to celebrate our faith through music and to come together as a community in joyful praise. Tickets are available now."
     },
   ]
 
@@ -264,3 +267,5 @@ export default function Home() {
     </div>
   )
 }
+
+    
