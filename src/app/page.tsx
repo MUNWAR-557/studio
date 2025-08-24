@@ -1,3 +1,189 @@
+import Image from "next/image"
+import Link from "next/link"
+import { BeaconLogo } from "@/components/beacon-logo"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { CalendarDays, MapPin, Tv, Radio, BookOpen, Facebook, Twitter, Instagram, Bird, Milestone } from "lucide-react"
+
 export default function Home() {
-  return <></>;
+  const events = [
+    {
+      title: "Annual Faith Conference",
+      description: "A weekend of spiritual growth and fellowship.",
+      date: "October 12-14, 2024",
+      location: "Grand Assembly Hall, Downtown",
+    },
+    {
+      title: "Community Food Drive",
+      description: "Join us in supporting local families in need.",
+      date: "November 5, 2024",
+      location: "City Park Pavilion",
+    },
+    {
+      title: "'Hope in Harmony' Gospel Concert",
+      description: "An uplifting evening of music and praise.",
+      date: "December 18, 2024",
+      location: "The Grand Theatre",
+    },
+  ]
+
+  return (
+    <div className="flex flex-col min-h-dvh bg-background text-foreground">
+      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container flex h-14 items-center px-4 md:px-6">
+          <Link href="#" className="flex items-center gap-2 font-semibold" prefetch={false}>
+            <BeaconLogo className="h-6 w-6 text-primary" />
+            <span className="font-headline text-xl tracking-wide">Beacon Light Events</span>
+          </Link>
+          <nav className="ml-auto flex items-center gap-4 sm:gap-6">
+            <Link href="#leader" className="text-sm font-medium hover:text-primary transition-colors hover:underline underline-offset-4" prefetch={false}>
+              Leader
+            </Link>
+            <Link href="#story" className="text-sm font-medium hover:text-primary transition-colors hover:underline underline-offset-4" prefetch={false}>
+              Story
+            </Link>
+            <Link href="#events" className="text-sm font-medium hover:text-primary transition-colors hover:underline underline-offset-4" prefetch={false}>
+              Events
+            </Link>
+            <Link href="#media" className="text-sm font-medium hover:text-primary transition-colors hover:underline underline-offset-4" prefetch={false}>
+              Outreach
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      <main className="flex-1">
+        <section id="mission" className="relative w-full py-20 md:py-32 lg:py-40 bg-primary text-primary-foreground">
+          <div className="container mx-auto px-4 md:px-6 text-center">
+            <Bird className="mx-auto h-16 w-16 mb-6 text-accent" />
+            <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl/none text-white">
+              Our Mission
+            </h1>
+            <p className="mx-auto max-w-[700px] text-primary-foreground/80 md:text-xl mt-6 font-body">
+              To spread a message of hope, faith, and love, illuminating paths and hearts through community, service, and spiritual guidance.
+            </p>
+          </div>
+        </section>
+
+        <section id="leader" className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6">
+            <div className="grid gap-10 lg:grid-cols-2 lg:gap-16 items-center">
+              <Image src="https://placehold.co/600x600.png" width="600" height="600" alt="Ministry Leader" className="mx-auto aspect-square overflow-hidden rounded-xl object-cover shadow-lg" data-ai-hint="portrait person" />
+              <div className="flex flex-col justify-center space-y-4">
+                <div className="space-y-2">
+                  <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl text-primary">Meet Our Leader</h2>
+                  <p className="max-w-[600px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed font-body">
+                    With a heart for service and a vision for a brighter world, our leader has dedicated their life to the ministry. Their journey is one of unwavering faith, compassion, and a commitment to uplifting every soul they encounter.
+                  </p>
+                </div>
+                <blockquote className="mt-4 border-l-4 border-accent pl-4 italic text-muted-foreground font-body">
+                  "Our purpose is to be a beacon of light in the darkness, guiding others to a path of peace and fulfillment."
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="story" className="w-full py-12 md:py-24 lg:py-32 bg-card border-t border-b">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <Milestone className="mx-auto h-12 w-12 text-primary" />
+                <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl text-primary">Our Ministry's Journey</h2>
+                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed font-body">
+                  From humble beginnings in a small community hall, our ministry has grown into a global family, touching lives across continents. We've celebrated countless milestones, from local charity drives to international mission trips, always guided by our core values of love, service, and community. Each step has been a testament to the power of faith and collective action.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto mt-12 grid max-w-5xl items-center gap-6 lg:grid-cols-2 lg:gap-12">
+              <Image src="https://placehold.co/800x600.png" width="800" height="600" alt="Ministry Event" className="mx-auto aspect-video overflow-hidden rounded-xl object-cover object-center shadow-lg" data-ai-hint="community gathering" />
+              <Image src="https://placehold.co/800x600.png" width="800" height="600" alt="Ministry Outreach" className="mx-auto aspect-video overflow-hidden rounded-xl object-cover object-center shadow-lg" data-ai-hint="volunteer work" />
+            </div>
+          </div>
+        </section>
+
+        <section id="events" className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <CalendarDays className="mx-auto h-12 w-12 text-primary" />
+                <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl text-primary">Upcoming Events</h2>
+                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed font-body">
+                  Join us for our upcoming events. We look forward to welcoming you.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {events.map((event) => (
+                <Card key={event.title} className="flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+                  <CardHeader>
+                    <CardTitle className="font-headline">{event.title}</CardTitle>
+                    <CardDescription className="font-body">{event.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex flex-col flex-grow space-y-2 font-body">
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <CalendarDays className="h-4 w-4" />
+                      <span>{event.date}</span>
+                    </div>
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <MapPin className="h-4 w-4" />
+                      <span>{event.location}</span>
+                    </div>
+                    <div className="mt-auto pt-4">
+                      <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Learn More</Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="media" className="w-full py-12 md:py-24 lg:py-32 bg-card border-t">
+          <div className="container text-center px-4 md:px-6">
+            <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl text-primary">Media & Outreach</h2>
+            <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl mt-4 font-body">
+              Find our message on various platforms and connect with us on social media.
+            </p>
+            <div className="mt-8 grid grid-cols-3 gap-8 max-w-md mx-auto">
+              <div className="flex flex-col items-center gap-2">
+                <Tv className="h-10 w-10 text-primary" />
+                <span className="text-sm font-medium font-body">TV Broadcast</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <Radio className="h-10 w-10 text-primary" />
+                <span className="text-sm font-medium font-body">Radio Show</span>
+              </div>
+              <div className="flex flex-col items-center gap-2">
+                <BookOpen className="h-10 w-10 text-primary" />
+                <span className="text-sm font-medium font-body">Magazine</span>
+              </div>
+            </div>
+            <div className="mt-10 flex justify-center space-x-6">
+              <Link href="#" className="text-muted-foreground hover:text-primary transition-colors" prefetch={false}><Facebook className="h-7 w-7" /></Link>
+              <Link href="#" className="text-muted-foreground hover:text-primary transition-colors" prefetch={false}><Twitter className="h-7 w-7" /></Link>
+              <Link href="#" className="text-muted-foreground hover:text-primary transition-colors" prefetch={false}><Instagram className="h-7 w-7" /></Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-primary text-primary-foreground py-6">
+        <div className="container flex flex-col items-center justify-between gap-4 px-4 md:flex-row md:px-6">
+          <div className="flex items-center gap-2">
+            <BeaconLogo className="h-6 w-6" />
+            <p className="text-sm font-semibold font-headline tracking-wide">Beacon Light Events</p>
+          </div>
+          <p className="text-sm text-primary-foreground/70 font-body">
+            © {new Date().getFullYear()} Beacon Light Events. All rights reserved.
+          </p>
+          <div className="flex items-center gap-4">
+            <Link href="#" className="text-primary-foreground/70 hover:text-white transition-colors" prefetch={false}><Facebook className="h-5 w-5" /></Link>
+            <Link href="#" className="text-primary-foreground/70 hover:text-white transition-colors" prefetch={false}><Twitter className="h-5 w-5" /></Link>
+            <Link href="#" className="text-primary-foreground/70 hover:text-white transition-colors" prefetch={false}><Instagram className="h-5 w-5" /></Link>
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
 }
