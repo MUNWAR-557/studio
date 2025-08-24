@@ -3,7 +3,15 @@ import Link from "next/link"
 import { BeaconLogo } from "@/components/beacon-logo"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { CalendarDays, MapPin, Tv, Radio, BookOpen, Facebook, Twitter, Instagram, Bird, Milestone } from "lucide-react"
+import {
+  Menubar,
+  MenubarContent,
+  MenubarItem,
+  MenubarMenu,
+  MenubarSeparator,
+  MenubarTrigger,
+} from "@/components/ui/menubar"
+import { CalendarDays, MapPin, Tv, Radio, BookOpen, Facebook, Twitter, Instagram, Bird, Milestone, Briefcase, HeartHandshake, Clapperboard, Users, GalleryVertical, Music, MicVocal, HandCoins } from "lucide-react"
 
 export default function Home() {
   const events = [
@@ -36,18 +44,87 @@ export default function Home() {
             <span className="font-headline text-xl tracking-wide">Beacon Light Events</span>
           </Link>
           <nav className="ml-auto flex items-center gap-4 sm:gap-6">
-            <Link href="#leader" className="text-sm font-medium hover:text-primary transition-colors hover:underline underline-offset-4" prefetch={false}>
-              Leader
-            </Link>
-            <Link href="#story" className="text-sm font-medium hover:text-primary transition-colors hover:underline underline-offset-4" prefetch={false}>
-              Story
-            </Link>
-            <Link href="#events" className="text-sm font-medium hover:text-primary transition-colors hover:underline underline-offset-4" prefetch={false}>
-              Events
-            </Link>
-            <Link href="#media" className="text-sm font-medium hover:text-primary transition-colors hover:underline underline-offset-4" prefetch={false}>
-              Outreach
-            </Link>
+            <Menubar className="border-none bg-transparent">
+              <MenubarMenu>
+                <MenubarTrigger className="font-medium">About Us</MenubarTrigger>
+                <MenubarContent>
+                  <MenubarItem>
+                    <Link href="#leader" className="flex items-center w-full">
+                      <HeartHandshake className="mr-2 h-4 w-4" />
+                      <span>Our Leader</span>
+                    </Link>
+                  </MenubarItem>
+                  <MenubarItem>
+                    <Link href="#story" className="flex items-center w-full">
+                      <Milestone className="mr-2 h-4 w-4" />
+                      <span>Our Story</span>
+                    </Link>
+                  </MenubarItem>
+                </MenubarContent>
+              </MenubarMenu>
+              <MenubarMenu>
+                <MenubarTrigger className="font-medium">Ministries</MenubarTrigger>
+                <MenubarContent>
+                  <MenubarItem>
+                    <Briefcase className="mr-2 h-4 w-4" /> Local Outreach
+                  </MenubarItem>
+                  <MenubarItem>
+                    <Users className="mr-2 h-4 w-4" /> Youth Group
+                  </MenubarItem>
+                </MenubarContent>
+              </MenubarMenu>
+              <MenubarMenu>
+                <MenubarTrigger className="font-medium">Media</MenubarTrigger>
+                <MenubarContent>
+                  <MenubarItem>
+                    <Link href="#media" className="flex items-center w-full">
+                      <Clapperboard className="mr-2 h-4 w-4" />
+                      <span>Television</span>
+                    </Link>
+                  </MenubarItem>
+                  <MenubarItem>
+                    <Link href="#media" className="flex items-center w-full">
+                      <Radio className="mr-2 h-4 w-4" />
+                      <span>Radio</span>
+                    </Link>
+                  </MenubarItem>
+                  <MenubarSeparator />
+                  <MenubarItem>
+                    <Link href="#media" className="flex items-center w-full">
+                     <Users className="mr-2 h-4 w-4" />
+                      <span>Social Media</span>
+                    </Link>
+                  </MenubarItem>
+                </MenubarContent>
+              </MenubarMenu>
+              <MenubarMenu>
+                <MenubarTrigger className="font-medium">
+                  <Link href="#events">Events</Link>
+                </MenubarTrigger>
+              </MenubarMenu>
+              <MenubarMenu>
+                <MenubarTrigger className="font-medium">Gallery</MenubarTrigger>
+                <MenubarContent>
+                   <MenubarItem>
+                    <GalleryVertical className="mr-2 h-4 w-4" /> Photo Gallery
+                  </MenubarItem>
+                </MenubarContent>
+              </MenubarMenu>
+              <MenubarMenu>
+                <MenubarTrigger className="font-medium">Resources</MenubarTrigger>
+                <MenubarContent>
+                  <MenubarItem>
+                    <Music className="mr-2 h-4 w-4" /> Songs
+                  </MenubarItem>
+                  <MenubarItem>
+                    <MicVocal className="mr-2 h-4 w-4" /> Prayer Request
+                  </MenubarItem>
+                  <MenubarItem>
+                    <HandCoins className="mr-2 h-4 w-4" /> Offerings
+                  </MenubarItem>
+                </MenubarContent>
+              </MenubarMenu>
+            </Menubar>
           </nav>
         </div>
       </header>
