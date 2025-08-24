@@ -70,39 +70,14 @@ export default function Home() {
                 </MenubarContent>
               </MenubarMenu>
               <MenubarMenu>
-                <MenubarTrigger className="font-medium">Ministries</MenubarTrigger>
-                <MenubarContent>
-                  <MenubarItem>
-                    <Briefcase className="mr-2 h-4 w-4" /> Local Outreach
-                  </MenubarItem>
-                  <MenubarItem>
-                    <Users className="mr-2 h-4 w-4" /> Youth Group
-                  </MenubarItem>
-                </MenubarContent>
+                <MenubarTrigger className="font-medium">
+                  <Link href="#ministries">Ministries</Link>
+                </MenubarTrigger>
               </MenubarMenu>
               <MenubarMenu>
-                <MenubarTrigger className="font-medium">Media</MenubarTrigger>
-                <MenubarContent>
-                  <MenubarItem>
-                    <Link href="#media" className="flex items-center w-full">
-                      <Clapperboard className="mr-2 h-4 w-4" />
-                      <span>Television</span>
-                    </Link>
-                  </MenubarItem>
-                  <MenubarItem>
-                    <Link href="#media" className="flex items-center w-full">
-                      <Radio className="mr-2 h-4 w-4" />
-                      <span>Radio</span>
-                    </Link>
-                  </MenubarItem>
-                  <MenubarSeparator />
-                  <MenubarItem>
-                    <Link href="#media" className="flex items-center w-full">
-                     <Users className="mr-2 h-4 w-4" />
-                      <span>Social Media</span>
-                    </Link>
-                  </MenubarItem>
-                </MenubarContent>
+                <MenubarTrigger className="font-medium">
+                  <Link href="#media">Media</Link>
+                </MenubarTrigger>
               </MenubarMenu>
               <MenubarMenu>
                 <MenubarTrigger className="font-medium">
@@ -110,26 +85,14 @@ export default function Home() {
                 </MenubarTrigger>
               </MenubarMenu>
               <MenubarMenu>
-                <MenubarTrigger className="font-medium">Gallery</MenubarTrigger>
-                <MenubarContent>
-                   <MenubarItem>
-                    <GalleryVertical className="mr-2 h-4 w-4" /> Photo Gallery
-                  </MenubarItem>
-                </MenubarContent>
+                 <MenubarTrigger className="font-medium">
+                  <Link href="#gallery">Gallery</Link>
+                </MenubarTrigger>
               </MenubarMenu>
               <MenubarMenu>
-                <MenubarTrigger className="font-medium">Resources</MenubarTrigger>
-                <MenubarContent>
-                  <MenubarItem>
-                    <Music className="mr-2 h-4 w-4" /> Songs
-                  </MenubarItem>
-                  <MenubarItem>
-                    <MicVocal className="mr-2 h-4 w-4" /> Prayer Request
-                  </MenubarItem>
-                  <MenubarItem>
-                    <HandCoins className="mr-2 h-4 w-4" /> Offerings
-                  </MenubarItem>
-                </MenubarContent>
+                 <MenubarTrigger className="font-medium">
+                  <Link href="#resources">Resources</Link>
+                </MenubarTrigger>
               </MenubarMenu>
             </Menubar>
           </nav>
@@ -186,7 +149,40 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="events" className="w-full py-12 md:py-24 lg:py-32">
+        <section id="ministries" className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <Briefcase className="mx-auto h-12 w-12 text-primary" />
+                <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl text-primary">Our Ministries</h2>
+                <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed font-body">
+                  Serving our community is at the heart of what we do.
+                </p>
+              </div>
+              <div className="mx-auto mt-12 grid gap-8 sm:grid-cols-2">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="font-headline flex items-center gap-2"><Users className="h-6 w-6 text-primary" />Youth Group</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="font-body text-muted-foreground">Empowering the next generation with faith and fellowship.</p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="font-headline flex items-center gap-2"><HeartHandshake className="h-6 w-6 text-primary" />Local Outreach</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="font-body text-muted-foreground">Making a difference in our community through service and love.</p>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <section id="events" className="w-full py-12 md:py-24 lg:py-32 bg-card">
           <div className="container px-4 md:px-6">
             <div className="flex flex-col items-center justify-center space-y-4 text-center">
               <div className="space-y-2">
@@ -235,7 +231,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="media" className="w-full py-12 md:py-24 lg:py-32 bg-card border-t">
+        <section id="media" className="w-full py-12 md:py-24 lg:py-32">
           <div className="container text-center px-4 md:px-6">
             <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl text-primary">Media & Outreach</h2>
             <p className="mx-auto max-w-[600px] text-muted-foreground md:text-xl mt-4 font-body">
@@ -262,6 +258,69 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <section id="gallery" className="w-full py-12 md:py-24 lg:py-32 bg-card">
+          <div className="container text-center px-4 md:px-6">
+             <div className="flex flex-col items-center justify-center space-y-4 text-center">
+              <div className="space-y-2">
+                <GalleryVertical className="mx-auto h-12 w-12 text-primary" />
+                <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl text-primary">Gallery</h2>
+                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed font-body">
+                  A glimpse into our community and events.
+                </p>
+              </div>
+            </div>
+            <div className="mx-auto mt-12 grid grid-cols-2 md:grid-cols-3 gap-4">
+                <Image src="https://placehold.co/600x400.png" width={600} height={400} alt="Gallery Image 1" className="rounded-lg shadow-md" data-ai-hint="people smiling" />
+                <Image src="https://placehold.co/600x400.png" width={600} height={400} alt="Gallery Image 2" className="rounded-lg shadow-md" data-ai-hint="community event" />
+                <Image src="https://placehold.co/600x400.png" width={600} height={400} alt="Gallery Image 3" className="rounded-lg shadow-md" data-ai-hint="worship service" />
+                <Image src="https://placehold.co/600x400.png" width={600} height={400} alt="Gallery Image 4" className="rounded-lg shadow-md" data-ai-hint="volunteers working" />
+                <Image src="https://placehold.co/600x400.png" width={600} height={400} alt="Gallery Image 5" className="rounded-lg shadow-md" data-ai-hint="children playing" />
+                <Image src="https://placehold.co/600x400.png" width={600} height={400} alt="Gallery Image 6" className="rounded-lg shadow-md" data-ai-hint="group photo" />
+            </div>
+          </div>
+        </section>
+
+        <section id="resources" className="w-full py-12 md:py-24 lg:py-32">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                <div className="space-y-2">
+                  <BookOpen className="mx-auto h-12 w-12 text-primary" />
+                  <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-5xl text-primary">Resources</h2>
+                   <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed font-body">
+                    Faith-building materials and ways to connect.
+                  </p>
+                </div>
+              </div>
+              <div className="mx-auto mt-12 grid gap-8 sm:grid-cols-3">
+                  <Card>
+                      <CardHeader>
+                          <CardTitle className="font-headline flex items-center gap-2"><Music className="h-6 w-6 text-primary" />Songs</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                          <p className="font-body text-muted-foreground">Listen to uplifting worship songs and hymns.</p>
+                      </CardContent>
+                  </Card>
+                  <Card>
+                      <CardHeader>
+                          <CardTitle className="font-headline flex items-center gap-2"><MicVocal className="h-6 w-6 text-primary" />Prayer Requests</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                          <p className="font-body text-muted-foreground">Submit your prayer requests to our dedicated team.</p>
+                      </CardContent>
+                  </Card>
+                   <Card>
+                      <CardHeader>
+                          <CardTitle className="font-headline flex items-center gap-2"><HandCoins className="h-6 w-6 text-primary" />Offerings</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                          <p className="font-body text-muted-foreground">Support our ministry and its outreach programs.</p>
+                      </CardContent>
+                  </Card>
+              </div>
+          </div>
+        </section>
+
       </main>
 
       <footer className="bg-primary text-primary-foreground py-6">
