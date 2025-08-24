@@ -238,15 +238,15 @@ export default function Home() {
               Find our message on various platforms and connect with us on social media.
             </p>
             <div className="mt-8 grid grid-cols-3 gap-8 max-w-md mx-auto">
-              <Link href="#" className="flex flex-col items-center gap-2 transition-transform duration-300 ease-in-out hover:scale-110" prefetch={false}>
+              <Link href="/tv" className="flex flex-col items-center gap-2 transition-transform duration-300 ease-in-out hover:scale-110" prefetch={false}>
                 <Tv className="h-10 w-10 text-primary" />
                 <span className="text-sm font-medium font-body">TV Broadcast</span>
               </Link>
-              <Link href="#" className="flex flex-col items-center gap-2 transition-transform duration-300 ease-in-out hover:scale-110" prefetch={false}>
+              <Link href="/radio" className="flex flex-col items-center gap-2 transition-transform duration-300 ease-in-out hover:scale-110" prefetch={false}>
                 <Radio className="h-10 w-10 text-primary" />
                 <span className="text-sm font-medium font-body">Radio Show</span>
               </Link>
-              <Link href="#" className="flex flex-col items-center gap-2 transition-transform duration-300 ease-in-out hover:scale-110" prefetch={false}>
+              <Link href="/magazine" className="flex flex-col items-center gap-2 transition-transform duration-300 ease-in-out hover:scale-110" prefetch={false}>
                 <BookOpen className="h-10 w-10 text-primary" />
                 <span className="text-sm font-medium font-body">Magazine</span>
               </Link>
