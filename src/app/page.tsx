@@ -1,8 +1,12 @@
+
+"use client"
+
 import Image from "next/image"
 import Link from "next/link"
 import { BeaconLogo } from "@/components/beacon-logo"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogTrigger } from "@/components/ui/dialog"
 import {
   Menubar,
   MenubarContent,
@@ -210,7 +214,19 @@ export default function Home() {
                       <span>{event.location}</span>
                     </div>
                     <div className="mt-auto pt-4">
-                      <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Learn More</Button>
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90">Learn More</Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                          <DialogHeader>
+                            <DialogTitle>{event.title}</DialogTitle>
+                            <DialogDescription>
+                              {event.details}
+                            </DialogDescription>
+                          </DialogHeader>
+                        </DialogContent>
+                      </Dialog>
                     </div>
                   </CardContent>
                 </Card>
@@ -226,18 +242,18 @@ export default function Home() {
               Find our message on various platforms and connect with us on social media.
             </p>
             <div className="mt-8 grid grid-cols-3 gap-8 max-w-md mx-auto">
-              <div className="flex flex-col items-center gap-2 transition-transform duration-300 ease-in-out hover:scale-110">
+              <Link href="#" className="flex flex-col items-center gap-2 transition-transform duration-300 ease-in-out hover:scale-110" prefetch={false}>
                 <Tv className="h-10 w-10 text-primary" />
                 <span className="text-sm font-medium font-body">TV Broadcast</span>
-              </div>
-              <div className="flex flex-col items-center gap-2 transition-transform duration-300 ease-in-out hover:scale-110">
+              </Link>
+              <Link href="#" className="flex flex-col items-center gap-2 transition-transform duration-300 ease-in-out hover:scale-110" prefetch={false}>
                 <Radio className="h-10 w-10 text-primary" />
                 <span className="text-sm font-medium font-body">Radio Show</span>
-              </div>
-              <div className="flex flex-col items-center gap-2 transition-transform duration-300 ease-in-out hover:scale-110">
+              </Link>
+              <Link href="#" className="flex flex-col items-center gap-2 transition-transform duration-300 ease-in-out hover:scale-110" prefetch={false}>
                 <BookOpen className="h-10 w-10 text-primary" />
                 <span className="text-sm font-medium font-body">Magazine</span>
-              </div>
+              </Link>
             </div>
             <div className="mt-10 flex justify-center space-x-6">
               <Link href="#" className="text-muted-foreground hover:text-primary transition-colors" prefetch={false}><Facebook className="h-7 w-7" /></Link>
@@ -267,5 +283,3 @@ export default function Home() {
     </div>
   )
 }
-
-    
